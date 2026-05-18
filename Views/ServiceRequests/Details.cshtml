@@ -1,0 +1,64 @@
+﻿@model GLMS.Models.ServiceRequest
+
+@{
+    ViewData["Title"] = "Service Request Details";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-info text-white">
+            <h2>Service Request Details</h2>
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">Contract ID</dt>
+                <dd class="col-sm-9">
+                    #@Model.ContractId
+                </dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">
+                    @Model.Description
+                </dd>
+
+                <dt class="col-sm-3">Cost (ZAR)</dt>
+                <dd class="col-sm-9">
+                    R @Model.Cost
+                </dd>
+
+                <dt class="col-sm-3">Status</dt>
+                <dd class="col-sm-9">
+
+                    <span class="badge bg-primary">
+                        @Model.Status
+                    </span>
+
+                </dd>
+
+            </dl>
+
+            <div class="mt-4">
+
+                <a asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

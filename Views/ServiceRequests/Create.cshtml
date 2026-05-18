@@ -1,0 +1,139 @@
+﻿@model GLMS.Models.ServiceRequest
+
+@{
+    ViewData["Title"] = "Create Service Request";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h2>Create Service Request</h2>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Create">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                
+                <div class="mb-3">
+
+                    <label asp-for="ContractId"
+                           class="form-label fw-bold">
+                        Contract 
+                    </label>
+
+                    <select asp-for="ContractId"
+                            class="form-select"
+                            asp-items="ViewBag.ContractId"
+                            id="contractDropdown">
+
+                        <option value="">
+                            Contract 
+                        </option>
+
+                    </select>
+
+                </div>
+
+                
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Contract Status
+                    </label>
+
+                    <input type="text"
+                           id="contractStatus"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                
+                <div class="mb-3">
+
+                    <label asp-for="Description"
+                           class="form-label fw-bold">
+                    </label>
+
+                    <input asp-for="Description"
+                           class="form-control" />
+
+                    <span asp-validation-for="Description"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+               
+                <div class="mb-3">
+
+                    <label asp-for="USDAmount"
+                           class="form-label fw-bold">
+                        Cost
+                    </label>
+
+                    <input asp-for="USDAmount"
+                           class="form-control" />
+
+                    <span asp-validation-for="USDAmount"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create Service Request
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Back to List
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        const contractStatuses = {
+
+            @foreach (var contract in ViewBag.ContractsData)
+            {
+                    <text>
+                        "@contract.Id": "@contract.Status",
+                    </text>
+            }
+
+        };
+
+        document
+            .getElementById("contractDropdown")
+            .addEventListener("change", function () {
+
+                const selectedId = this.value;
+
+                document
+                    .getElementById("contractStatus")
+                    .value =
+                        contractStatuses[selectedId] || "";
+            });
+
+    </script>
+}

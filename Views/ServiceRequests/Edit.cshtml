@@ -1,0 +1,136 @@
+﻿@model GLMS.Models.ServiceRequest
+
+@{
+    ViewData["Title"] = "Edit Service Request";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-warning text-dark">
+            <h2>Edit Service Request</h2>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Edit">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <!-- CONTRACT -->
+                <div class="mb-3">
+
+                    <label asp-for="ContractId"
+                           class="form-label fw-bold">
+                        Contract ID
+                    </label>
+
+                    <select asp-for="ContractId"
+                            class="form-select"
+                            asp-items="ViewBag.ContractId"
+                            id="contractDropdown">
+                    </select>
+
+                </div>
+
+                <!-- STATUS -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Contract Status
+                    </label>
+
+                    <input type="text"
+                           id="contractStatus"
+                           class="form-control"
+                           value="@Model.Status"
+                           readonly />
+
+                </div>
+
+                <!-- DESCRIPTION -->
+                <div class="mb-3">
+
+                    <label asp-for="Description"
+                           class="form-label fw-bold">
+                    </label>
+
+                    <input asp-for="Description"
+                           class="form-control" />
+
+                </div>
+
+                <!-- USD -->
+                <div class="mb-4">
+
+                    <label asp-for="USDAmount"
+                           class="form-label fw-bold">
+                        Amount in USD
+                    </label>
+
+                    <input asp-for="USDAmount"
+                           class="form-control" />
+
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-warning px-4">
+                        Save Changes
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        Back
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        const contractStatuses = {
+
+            @foreach (var contract in ViewBag.ContractsData)
+            {
+                        <text>
+                            "@contract.Id": "@contract.Status",
+                        </text>
+            }
+
+        };
+
+        document
+            .getElementById("contractDropdown")
+            .addEventListener("change", function () {
+
+                const selectedId = this.value;
+
+                document
+                    .getElementById("contractStatus")
+                    .value =
+                        contractStatuses[selectedId] || "";
+            });
+
+    </script>
+}
