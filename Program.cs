@@ -1,29 +1,31 @@
-using GLMS.Data;
-using Microsoft.EntityFrameworkCore;
 using GLMS.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection"),
-        sqlOptions =>
-        {
-            sqlOptions.EnableRetryOnFailure();
-        }));
+// Auth handler
+builder.Services.AddTransient<AuthHandler>();
 
+// HTTP Client for API
+builder.Services.AddHttpClient("GLMSApi", client =>
+{
+    var apiBaseUrl =
+        builder.Configuration["ApiSettings:BaseUrl"]
+        ?? "http://localhost:5077/";
+
+    client.BaseAddress = new Uri(apiBaseUrl);
+})
+.AddHttpMessageHandler<AuthHandler>();
+
+// Currency service
 builder.Services.AddHttpClient<CurrencyService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -32,6 +34,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// ONLY keep these if you actually use authentication
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

@@ -1,18 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace GLMS.Testing.Services
+﻿namespace GLMS.Services
 {
     public class CurrencyHelper
     {
         public decimal ConvertUsdToZar(
-            decimal usd,
-            decimal rate)
+            decimal usdAmount,
+            decimal exchangeRate)
         {
-            return usd * rate;
+            return usdAmount * exchangeRate;
         }
     }
 }

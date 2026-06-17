@@ -1,4 +1,4 @@
-﻿@model GLMS.Models.Contract
+﻿@model GLMS.DTOs.CreateContractDto
 
 @{
     ViewData["Title"] = "Create Contract";
@@ -126,25 +126,7 @@
                 </div>
 
                 
-                <div class="mb-4">
-                    <label asp-for="AgreementFile"
-                           class="form-label fw-bold">
-                        Upload Signed Agreement (PDF)
-                    </label>
-
-                    <input asp-for="AgreementFile"
-                           type="file"
-                           class="form-control" />
-
-                    <span asp-validation-for="AgreementFile"
-                          class="text-danger">
-                    </span>
-
-                    <small class="text-muted">
-                        Only PDF files are allowed.
-                    </small>
-                </div>
-
+               
                
                 <div class="d-flex gap-2">
 

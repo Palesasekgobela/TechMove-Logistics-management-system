@@ -14,11 +14,11 @@ namespace GLMS.Models
         public string Description { get; set; }
             = string.Empty;
 
-        // USD amount entered by user
+        
         [NotMapped]
         public decimal USDAmount { get; set; }
 
-        // Final converted ZAR amount
+        
         public decimal Cost { get; set; }
 
         public string Status { get; set; }
